@@ -170,12 +170,15 @@ nav{
     height: fit-content;
     margin: 1px;
 }
-nav >div{
+nav >a {
+    text-decoration: none;
+}
+nav div{
     margin-left: 10px;
     margin-bottom: 1px;
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 1.2rem;
-    color: var(--text-muted);
+    color: var(--white);
     font-weight: 600;
     height: fit-content;
     border-radius: 5px;
@@ -648,7 +651,7 @@ a{
         z-index: 2;
         padding-top: 60px;
     }
-    nav >div{
+    nav div{
         margin: 20px;
         padding: 3px;
         font-size: 1.5rem;
