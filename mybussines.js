@@ -2,6 +2,14 @@
 const navbar = document.querySelector('nav');
 const dropBtn = document.querySelector('.drop');
 let menuOpen = false;
+// Highlight active nav link based on current URL
+const currentPath = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/index';
+document.querySelectorAll('nav a').forEach((link) => {
+  const linkPath = new URL(link.href).pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/index';
+  link.classList.toggle('active', linkPath === currentPath);
+});
+
+
 
 function closeMobileMenu() {
   if (window.innerWidth < 550 && navbar && dropBtn) {

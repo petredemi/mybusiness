@@ -150,6 +150,9 @@ nav a {
 nav a:hover {
   background-color: rgba(4, 154, 74, 0.92);
 }
+nav a.active {
+  color: #ef4444;
+}
 
 /* =========================================
    3. HOME PAGE
