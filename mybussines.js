@@ -115,7 +115,6 @@ const marketStatusEl = document.querySelector('.marketstatus');
 const cryptoLiveEl = document.getElementById('cryptoLive');
 
 if (tickerContainer && marketStatusEl) {
-  const FINNHUB_TOKEN = 'd2c3hr9r01qvh3vdtos0d2c3hr9r01qvh3vdtosg';
   const SHARES = ['AMZN', 'AAPL', 'GOOG', 'META', 'TSLA', 'NVDA', 'MSFT', 'AVGO', 'AMD', 'IBM'];
 
   const tickerItems = Object.fromEntries(
