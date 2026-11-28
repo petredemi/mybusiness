@@ -137,36 +137,26 @@ if (tickerContainer && marketStatusEl) {
       return [symbol, { label, icon }];
     })
   );
-
   async function fetchMarketData() {
-    try {
-      const statusRes = await fetch(
-        `https://finnhub.io/api/v1/stock/market-status?exchange=US&token=${FINNHUB_TOKEN}`
-      );
-      if (statusRes.ok) {
-        const status = await statusRes.json();
-        marketStatusEl.textContent = `US Markets: ${status.isOpen ? 'Open' : 'Closed'}`;
-      }
-
-      await Promise.all(
-        SHARES.map(async (symbol) => {
-          const res = await fetch(
-            `https://finnhub.io/api/v1/quote?symbol=${symbol}&exchange=US&token=${FINNHUB_TOKEN}`
-          );
-          if (!res.ok) return;
-          const data = await res.json();
-          if (typeof data.dp !== 'number') return;
-
+      try {
+        const res = await fetch('/.netlify/functions/market-data');
+        if (!res.ok) return;
+        const { status, quotes } = await res.json();
+      
+        if (status) {
+          marketStatusEl.textContent = `US Markets: ${status.isOpen ? 'Open' : 'Closed'}`;
+        }
+      
+        quotes.forEach(({ symbol, data }) => {
+          if (!data || typeof data.dp !== 'number') return;
           const { label, icon } = tickerItems[symbol];
           label.textContent = `${symbol}: ${data.c}  ${data.dp.toFixed(2)}%`;
           icon.src = data.dp >= 0 ? './icons/trianglegreen.png' : './icons/trianglered.png';
-        })
-      );
-    } catch (err) {
-      console.error('Market data fetch failed:', err);
+        });
+      } catch (err) {
+        console.error('Market data fetch failed:', err);
+      }
     }
-  }
-
   const lastPrice = { 'BINANCE:BTCUSDT': 0, 'BINANCE:ETHUSDT': 0 };
   const coinEls = {};
 
@@ -207,19 +197,21 @@ if (tickerContainer && marketStatusEl) {
     setInterval(fetchMarketData, 120000);
 
     if (!cryptoLiveEl) return;
-
-    const socket = new WebSocket(`wss://ws.finnhub.io?token=${FINNHUB_TOKEN}`);
-
     socket.addEventListener('open', () => {
       socket.send(JSON.stringify({ type: 'subscribe', symbol: 'BINANCE:BTCUSDT' }));
       socket.send(JSON.stringify({ type: 'subscribe', symbol: 'BINANCE:ETHUSDT' }));
     });
+    const socket = new WebSocket(
+      'wss://data-stream.binance.vision/stream?streams=btcusdt@trade/ethusdt@trade'
+    );
 
     socket.addEventListener('message', (event) => {
       const payload = JSON.parse(event.data);
-      if (payload.type !== 'trade' || !payload.data?.length) return;
+      const trade = payload.data;
+      if (!trade?.s || !trade?.p) return;
 
-      const { s: symbol, p: price } = payload.data[0];
+      const symbol = `BINANCE:${trade.s}`;
+      const price = parseFloat(trade.p);
       const el = coinEls[symbol];
       if (!el) return;
 
@@ -229,6 +221,8 @@ if (tickerContainer && marketStatusEl) {
         price > prev ? 'rgb(8, 200, 8)' : price < prev ? 'rgba(251, 56, 56, 0.76)' : 'white';
       lastPrice[symbol] = price;
     });
+
+   
   }, 5500);
 }
 
