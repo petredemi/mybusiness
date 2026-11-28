@@ -30,8 +30,10 @@
     <meta name="twitter:description" content="Fast, mobile-first static websites, custom web apps, and blogs for small businesses and startups.">
     <meta name="twitter:image" content="https://dpcwebdesign.uk/pictures/nature.jpeg">
 
-    <!-- Favicon & Styles -->
-    <link rel="icon" type="image/png" sizes="144x144" href="icon144.png">
+    <!-- Favicon & Styles -->    
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon192.png">
+    <link rel="icon" type="image/png" sizes="144x144" href="/icon144.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon192.png">
     <link rel="stylesheet" href="style.css">
     <script src="mybussines.js" defer></script>
 
@@ -73,7 +75,7 @@
 <body>
     <header class="toppage">
         <div class="top">
-            <a href="#home" data-page="home" aria-label="DPC Webdesign Home">
+            <a href="index.html" aria-label="DPC Webdesign Home">
                 <div class="h0">
                     <span class="h1">D</span>
                     <span class="h2">P</span>
@@ -88,46 +90,27 @@
                     <span style="font-size:35px; margin-bottom: 7px;" aria-hidden="true">&#9776;</span>
                 </button>
                 <nav aria-label="Main navigation">
-                    <a href="#home" data-page="home" class="active">Home</a>
-                    <a href="#offers" data-page="offers">Offers</a>
-                    <a href="#about" data-page="about">About Us</a>
-                    <a href="#contact" data-page="contact">Contact</a>
+                    <a href="index.html" class="active" aria-current="page">Home</a>
+                    <a href="offers.html">Offers</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <!-- HOME VIEW -->
-    <main class="back page-view" id="page-home">
+    <main class="back page-view">
         <div class="firstpage">
             <div class="content">
                 <div class="pagehead">
                     <p class="subtitle">Web Design Agency in London</p>
                     <p>Don't worry about your website—we build it for you.</p>
                     <h1 class="first1">Get a <span>Unique Website</span> Made Easy</h1>
-                </div>
-
-                <div class="scroll">
-                    <div class="scrolltext">
-                        Need a website that stands out?
-                        Get in touch with us to create a website tailored to your needs—whether you're launching a startup,
-                        building a personal brand, or showcasing your company online.
-                        We design personalised, modern webpages that help you stand out, attract the right audience,
-                        and grow your presence online.
-                        Let’s bring your vision to life.
-                    </div>
-                </div>
-
-                <div class="newblog">
-                    <h2>We build <span>blazing-fast</span> static sites and modern blogs.</h2>
-                    <div class="newsites">
-                        No bloat, no security vulnerabilities, and zero maintenance headaches.
-                        Clean design tailored for creators, startups, and local businesses.
-                    </div>
+                    <p class="newsites">No bloat, no security vulnerabilities, and zero maintenance headaches. Clean design tailored for creators, startups, and local businesses.</p>
                 </div>
 
                 <div class="head2">
-                    <img id="myimage" src="./pictures/nature.webp" width="420" height="280" alt="Showcase of custom business website designs"  fetchpriority="high">
+                    <img id="myimage" src="./pictures/nature.webp" width="420" height="280" alt="Showcase of custom business website designs" fetchpriority="high">
                     <p><strong>Websites</strong>
                         for a wide range of businesses and services, including interior design,
                         gardening, home decoration, cleaning, handyman services, car repair, EV charging point installation,
@@ -167,9 +150,9 @@
                                 <li>Built-in newsletter capture and analytics</li>
                             </ul>
                         </div>
-                    
-                      </div>
+                    </div>
                 </div>
+
                 <!-- Live API & WebSocket Technical Demo -->
                 <div class="api-demo" aria-hidden="true">
                     <p class="api-demo-label">Live API &amp; WebSocket Data Integration Demo</p>
@@ -180,244 +163,17 @@
                         </div>
                         <div class="cryptolive" id="cryptoLive"></div>
                     </div>
+                    <div class="crypto" style="margin-top: 8px;">
+                        <div class="weatherlive" id="weatherLive">London Weather: Loading...</div>
+                        <div class="fx-live" id="fxLive">GBP Rates: Loading...</div>
+                    </div>
                     <div class="scroll" style="margin-top: 8px;">
                         <div class="scrolltext scrollstock" id="stockTicker"></div>
                     </div>
                 </div>
-
             </div>
         </div>
     </main>
-    <!-- OFFERS / SERVICES VIEW -->
-    <div class="back page-view" id="page-offers" hidden>
-        <div class="servicespage" style="display: block;">
-            <header class="hero">
-                <div class="container">
-                    <span class="hero-badge">✦ Available for select projects</span>
-                    <h2>Crafting digital experiences that <span class="gradient-text">matter</span>.</h2>
-                    <p>We blend modern UI/UX design, clean code, and strategic branding to build websites that elevate businesses and engage audiences.</p>
-                    <div class="hero-actions">
-                        <a href="#work" class="btn btn-primary">View Our Work</a>
-                        <a href="#services" class="btn btn-secondary">Our Capabilities</a>
-                    </div>
-                </div>
-            </header>
-
-            <div class="port" id="services" tabindex="-1">
-                <div class="exemp">
-                    <h3>What We Build</h3>
-                    <p>&#x1F4A5; Static websites</p>
-                    <p>&#x1F4A5; Dynamic websites</p>
-                    <p>&#x1F4A5; Personal blogs</p>
-                    <p>&#x1F4A5; Personal webpages</p>
-                    <p>&#x1F4A5; Portfolio presentations</p>
-                    <p>&#x1F4A5; Business websites</p>
-                </div>
-                <div class="exemp">
-                    <h3>Bring Any Idea Online</h3>
-                    <p>&#128313; Launch a blog for your thoughts and showcase your writing talent.</p>
-                    <p>&#128313; Promote your business online and reach more local customers.</p>
-                    <p>&#128313; Run a photography studio? Showcase your portfolio on the web.</p>
-                    <p>&#128313; Own a coffee shop? Highlight your interior, menu, and team online.</p>
-                    <p>&#128313; Run a hair salon or barber shop? Display your services and pricing clearly.</p>
-                </div>
-            </div>
-
-            <section id="work" class="portfolio-exemple" tabindex="-1">
-                <div class="container-exemple">
-                    <h2 class="section-title">Selected Projects</h2>
-                    <p class="section-subtitle">A look at some of the interfaces and products we've recently built.</p>
-
-                    <div class="portfolio-grid">
-                        <article class="portfolio-card">
-                            <div class="portfolio-info">
-                                <span class="portfolio-tag">Static Website</span>
-                                <h3>Restaurant Presentation</h3>
-                                <p style="color: var(--text-muted); font-size: 0.9rem;">Ultra-fast static website for a restaurant's portfolio and services.</p>
-                                <a href="https://osteria-restaurant.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 1rem;">Visit Live Demo ↗</a>
-                            </div>
-                        </article>
-                        <article class="portfolio-card">
-                            <div class="portfolio-info">
-                                <span class="portfolio-tag">Business Website</span>
-                                <h3>Barber Salon Website</h3>
-                                <p style="color: var(--text-muted); font-size: 0.9rem;">Service showcase for a local business with direct-to-client online booking.</p>
-                                <a href="https://barbershop120.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 1rem;">Visit Live Demo ↗</a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <h2 style="color: whitesmoke; margin: auto; max-width: 1000px; padding-left: 20px; margin-bottom: 10px;">Website Suggestions</h2>
-            <div class="portfolio">
-                <div>
-                    <img src="./pictures/electricaldb.jpg" alt="Electrical consumer unit installation" width="380" height="253" loading="lazy">
-                    <h4>Electrical Services</h4>
-                </div>
-                <div>
-                    <img src="./pictures/flowersondesck.jpg" alt="Floral arrangement on a wooden table" width="380" height="253" loading="lazy">
-                    <h4>Floral Design &amp; Decoration</h4>
-                </div>
-                <div>
-                    <img src="./pictures/electriccarcharge.jpg" alt="Electric vehicle charging point" width="380" height="253" loading="lazy">
-                    <h4>EV Charging Point Installation</h4>
-                </div>
-                <div>
-                    <img src="./pictures/plumberworking.jpg" alt="Plumber repairing heating pipes" width="380" height="253" loading="lazy">
-                    <h4>Plumbing, Pipe Repair &amp; Heating</h4>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ABOUT US VIEW -->
-    <div class="contactpage page-view" id="page-about" hidden style="display: block;">
-        <header class="header">
-            <div class="container">
-                <h2>Custom-Built Web Solutions Engineered for Growth</h2>
-                <p>Based in London, we are an independent web development and design agency dedicated to building high-performance, fully customisable digital experiences. We partner with small and medium-sized businesses, ambitious startups, and professionals who need more than generic website builders can offer.</p>
-            </div>
-        </header>
-
-        <div class="container">
-            <section>
-                <h2>What Sets Us Apart</h2>
-                <p style="text-align: center; max-width: 800px; margin: 0 auto;">Most websites today rely on rigid, pre-made templates bloated with third-party plugins that slow down loading times and restrict your brand. We take an engineering-first approach.</p>
-                <div class="features-grid">
-                    <div class="card">
-                        <h3>100% Handcrafted Code</h3>
-                        <p>We build with modern frontend standards—HTML, CSS, JavaScript, and React—delivering lightweight, pixel-perfect websites tailored precisely to your brand guidelines.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Dynamic Architecture</h3>
-                        <p>From bespoke blogs and interactive web apps to custom database solutions, we create dynamic functionality designed around your day-to-day operations.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Technical SEO &amp; Speed</h3>
-                        <p>Clean code means faster load speeds, better Core Web Vitals, and strong semantic foundations that give your business a measurable advantage in search rankings.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h2>Leadership &amp; Vision</h2>
-                <div class="director-profile">
-                    <img src="pictures/portrait4.webp" alt="Petru Demian, Founder and Lead Technical Director" width="150" height="150" loading="lazy">
-                    <div class="director-bio">
-                        <h3>Petru Demian</h3>
-                        <div class="title">Founder &amp; Lead Technical Director</div>
-                        <p>With a strong background in full-stack web engineering, I founded the agency to bridge the gap between bespoke visual design and robust software architecture. Leading every project with hands-on coding in React, modern JavaScript, and scalable database systems, we ensure every client platform is engineered for speed, technical SEO excellence, and long-term business growth.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h2>Who We Work With</h2>
-                <div class="clients-grid">
-                    <div class="card">
-                        <h3>Small &amp; Medium Businesses</h3>
-                        <p>High-converting company websites, service catalogues, and automated contact flows engineered to scale locally and globally.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Early-Stage Startups</h3>
-                        <p>Interactive pages, custom dashboards, web applications, and scalable front-end and back-end platforms.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Personal Brands</h3>
-                        <p>Bespoke portfolios, dynamic personal blogs, and tailored editorial spaces that stand out from cookie-cutter templates.</p>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <section class="cta-section">
-            <div class="container">
-                <h2>Ready to Build Something Exceptional?</h2>
-                <p>Whether you need a dynamic web platform, a database-driven solution, or a lightning-fast custom site that ranks, let’s bring your vision to life.</p>
-                <a href="#contact" data-page="contact" class="btnabout">Discuss Your Project</a>
-            </div>
-        </section>
-    </div>
-
-    <!-- CONTACT FORM VIEW -->
-    <div class="formpage page-view" id="page-contact" hidden style="display: flex;">
-        <main class="container">
-            <header class="header-section">
-                <h2>Let's Build Something Great</h2>
-                <p>Whether you need a high-converting static landing page, a dynamic platform, or a custom web app with an integrated database, let's talk.</p>
-            </header>
-
-            <div class="contact-grid">
-                <aside class="info-card">
-                    <div>
-                        <div class="info-group">
-                            <h3>Direct Email</h3>
-                            <a href="mailto:info@dpcwebdesign.uk">info@dpcwebdesign.uk</a>
-                        </div>
-                        <div class="info-group">
-                            <h3>Phone</h3>
-                            <a href="tel:+447572856262">+44 (0)757 285 6262</a>
-                        </div>
-                        <div class="info-group">
-                            <h3>Location</h3>
-                            <p>London, United Kingdom</p>
-                        </div>
-                        <div class="info-group">
-                            <h3>Availability</h3>
-                            <p>Monday – Friday: 09:00 – 18:00 BST</p>
-                        </div>
-                    </div>
-
-                    <div class="badge">
-                        <span class="status-dot"></span>
-                        Taking on new projects
-                    </div>
-                </aside>
-
-                <section class="form-card">
-                    <h2>Tell Us About Your Project</h2>
-                    <form id="contactForm" name="contact" method="POST" data-netlify="true">
-                        <input type="hidden" name="form-name" value="contact">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Your Name *</label>
-                                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Work Email *</label>
-                                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="company">Company / Startup</label>
-                                <input type="text" id="company" name="company" placeholder="Acme Ltd">
-                            </div>
-                            <div class="form-group">
-                                <label for="service">Project Scope *</label>
-                                <select id="service" name="service" required>
-                                    <option value="" disabled selected>Select project type</option>
-                                    <option value="static-presentation">Static / Company Presentation Website</option>
-                                    <option value="dynamic-blog">Dynamic Website / Blog</option>
-                                    <option value="custom-webapp">Custom Web App &amp; Relational Database</option>
-                                    <option value="redesign-maintenance">Redesign / Maintenance</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Project Overview *</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Briefly describe your goals, required features, or target launch date..." required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Send Project Details</button>
-                        <div id="confirmationBanner" class="confirmation-banner" role="status" aria-live="polite"></div>
-                    </form>
-                </section>
-            </div>
-        </main>
-    </div>
 
     <footer>
         <p>&copy; 2026 DPC Webdesign</p>

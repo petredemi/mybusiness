@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Contact Us | Start Your Web Project with DPC Webdesign London</title>
+    <meta name="description" content="Get in touch with DPC Webdesign in London to discuss your static website, custom blog, or full-stack web application project.">
+    <link rel="canonical" href="https://dpcwebdesign.uk/contact.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DPC Webdesign">
+    <meta property="og:url" content="https://dpcwebdesign.uk/contact.html">
+    <meta property="og:title" content="Contact Us | DPC Webdesign London">
+    <meta property="og:description" content="Request a quote or discuss your custom website or web application project with our London team.">
+    <meta property="og:image" content="https://dpcwebdesign.uk/pictures/nature.jpeg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us | DPC Webdesign London">
+    <meta name="twitter:description" content="Request a quote or discuss your custom website or web application project with our London team.">
+    <meta name="twitter:image" content="https://dpcwebdesign.uk/pictures/nature.jpeg">
+
+    <!-- Favicon & Styles -->
+     <link rel="icon" type="image/png" sizes="192x192" href="/icon192.png">
+    <link rel="icon" type="image/png" sizes="144x144" href="/icon144.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon192.png">   
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="mybussines.js" defer></script>
+</head>
+<body>
+    <header class="toppage">
+        <div class="top">
+            <a href="index.html" aria-label="DPC Webdesign Home">
+                <div class="h0">
+                    <span class="h1">D</span>
+                    <span class="h2">P</span>
+                    <span class="h3">C</span>
+                    <span class="dot" aria-hidden="true">&#128308;</span>
+                    <span class="h4"><em>webdesign</em></span>
+                </div>
+            </a>
+
+            <div class="dropmenu">
+                <button type="button" class="drop" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span style="font-size:35px; margin-bottom: 7px;" aria-hidden="true">&#9776;</span>
+                </button>
+                <nav aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a href="offers.html">Offers</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html" class="active" aria-current="page">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="formpage page-view" style="display: flex;">
+        <main class="container">
+            <header class="header-section">
+                <h1>Let's Build Something Great</h1>
+                <p>Whether you need a high-converting static landing page, a dynamic platform, or a custom web app with an integrated database, let's talk.</p>
+            </header>
+
+            <div class="contact-grid">
+                <aside class="info-card">
+                    <div>
+                        <div class="info-group">
+                            <h3>Direct Email</h3>
+                            <a href="mailto:info@dpcwebdesign.uk">info@dpcwebdesign.uk</a>
+                        </div>
+                        <div class="info-group">
+                            <h3>Phone</h3>
+                            <a href="tel:+447572856262">+44 (0)757 285 6262</a>
+                        </div>
+                        <div class="info-group">
+                            <h3>Location</h3>
+                            <p>London, United Kingdom</p>
+                        </div>
+                        <div class="info-group">
+                            <h3>Availability</h3>
+                            <p>Monday – Friday: 09:00 – 18:00 GMT</p>
+                        </div>
+                    </div>
+
+                    <div class="badge">
+                        <span class="status-dot"></span>
+                        Taking on new projects
+                    </div>
+                </aside>
+
+                <section class="form-card">
+                    <h2>Tell Us About Your Project</h2>
+                    <form id="contactForm" name="contact" method="POST" data-netlify="true">
+                        <input type="hidden" name="form-name" value="contact">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Work Email *</label>
+                                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company">Company / Startup</label>
+                                <input type="text" id="company" name="company" placeholder="Acme Ltd">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Project Scope *</label>
+                                <select id="service" name="service" required>
+                                    <option value="" disabled selected>Select project type</option>
+                                    <option value="static-presentation">Static / Company Presentation Website</option>
+                                    <option value="dynamic-blog">Dynamic Website / Blog</option>
+                                    <option value="custom-webapp">Custom Web App &amp; Relational Database</option>
+                                    <option value="redesign-maintenance">Redesign / Maintenance</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Overview *</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Briefly describe your goals, required features, or target launch date..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Project Details</button>
+                        <div id="confirmationBanner" class="confirmation-banner" role="status" aria-live="polite"></div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 DPC Webdesign</p>
+        <div class="email_phone">
+            <img src="./symbols/icons8-email-48.png" width="22" height="22" alt="email icon" aria-hidden="true" style="margin-right: 15px;">
+            <a href="mailto:info@dpcwebdesign.uk" style="color: white">info@dpcwebdesign.uk</a>
+        </div>
+        <div class="links">
+            <p style="margin-right: 10px; height: fit-content;">Social Profile</p>
+            <a href="https://www.linkedin.com/in/petru-demian-b8306262/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn" height="22" style="margin: 0px;">
+            </a>
+        </div>
+    </footer>
+</body>
+</html>

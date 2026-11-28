@@ -243,6 +243,28 @@ nav a:hover {
   margin-left: 10px;
 }
 
+.weatherlive,
+.fx-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.fx-live {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-color);
+}
+
+.fx-pill {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--text-main);
+}
 .scroll {
   overflow: hidden;
   margin-bottom: 10px;
@@ -461,7 +483,8 @@ nav a:hover {
   font-weight: 600;
   margin-bottom: 1.3rem;
 }
-
+/* 1. Offers page hero heading (around line 430 in style.css) */
+.hero h1,
 .hero h2 {
   font-size: clamp(2.5rem, 6vw, 4.2rem);
   font-weight: 800;
@@ -471,7 +494,6 @@ nav a:hover {
   margin-bottom: 1.5rem;
   color: whitesmoke;
 }
-
 .gradient-text {
   background: var(--accent-gradient);
   -webkit-background-clip: text;
@@ -665,7 +687,8 @@ nav a:hover {
   margin: 0 auto;
   padding: 0 20px;
 }
-
+/* 2. About Us page header heading (around line 585 in style.css) */
+.contactpage h1,
 .contactpage h2,
 .contactpage h3 {
   color: var(--primary-color);
@@ -679,12 +702,13 @@ nav a:hover {
   background-color: var(--white);
   border-bottom: 1px solid var(--border-color-about);
 }
-
+.contactpage > header h1,
 .contactpage > header h2 {
   font-size: 2.4rem;
   margin-top: 0;
   margin-bottom: 1rem;
 }
+
 
 .contactpage > header p {
   font-size: 1.1rem;
@@ -810,7 +834,8 @@ nav a:hover {
   text-align: center;
   margin-bottom: 3rem;
 }
-
+/* 3. Contact page header heading (around line 701 in style.css) */
+.header-section h1,
 .header-section h2 {
   font-size: 2.5rem;
   font-weight: 700;
