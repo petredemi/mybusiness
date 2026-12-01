@@ -81,6 +81,7 @@ async function fetchWeatherAndFX() {
       const weatherRes = await fetch(
         'https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,wind_speed_10m'
       );
+      console.log(weatherRes)
       if (weatherRes.ok) {
         const { current } = await weatherRes.json();
         weatherLiveEl.innerHTML = `<span>London: <strong style="color: var(--text-main);">${current.temperature_2m}°C</strong> · Wind ${current.wind_speed_10m} km/h</span>`;
@@ -231,7 +232,7 @@ const cryptoLiveEl = document.getElementById('cryptoLive');
     socket.addEventListener('error', (err) => {
       console.error('Crypto WebSocket error:', err);
     });
-  }, 5500);
+  }, 2000);
 }
 
 // --- 6. Contact Form (Contact Page) ---
