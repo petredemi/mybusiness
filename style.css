@@ -206,10 +206,10 @@ nav a.active {
 .pagehead h1 span {
   color: rgb(84, 179, 230);
 }
-
 /* Market & Crypto Ticker */
 .api-demo {
-  padding: 0 15px 30px;
+  margin-top: 32px;
+  padding: 0 15px 15px;
 }
 
 .api-demo-label {
@@ -276,24 +276,28 @@ nav a.active {
   box-shadow: 1px 1px 4px black;
   color: var(--text-main);
 }
-
 .scrolltext {
+  display: flex;
   font-size: 1rem;
-  margin: 2px;
-  width: fit-content;
+  margin: 2px 0;
+  width: max-content;
   white-space: nowrap;
-  animation: runing 25s linear infinite reverse;
+  animation: runing 25s linear infinite;
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .scrollstock {
-  animation-duration: 35s;
+  animation-duration: 28s;
+}
+
+.scroll:hover .scrolltext {
+  animation-play-state: paused;
 }
 
 .stock {
   display: inline-flex;
   align-items: center;
-  margin-right: 12px;
+  margin-right: 18px;
   font-size: 0.9rem;
 }
 
@@ -302,14 +306,13 @@ nav a.active {
 }
 
 @keyframes runing {
-  from {
-    transform: translateX(-100%);
+  0% {
+    transform: translateX(0);
   }
-  to {
-    transform: translateX(100vw);
+  100% {
+    transform: translateX(-50%);
   }
 }
-
 /* Intro & Feature Cards */
 .newblog {
   padding: 10px 15px;

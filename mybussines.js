@@ -121,12 +121,13 @@ if (weatherLiveEl || fxLiveEl) {
 const tickerContainer = document.getElementById('stockTicker');
 const marketStatusEl = document.querySelector('.marketstatus');
 const cryptoLiveEl = document.getElementById('cryptoLive');
-
-if (tickerContainer && marketStatusEl) {
+  if (tickerContainer && marketStatusEl) {
   const SHARES = ['AMZN', 'AAPL', 'GOOG', 'META', 'TSLA', 'NVDA', 'MSFT', 'AVGO', 'AMD', 'IBM'];
+  const tickerItems = Object.fromEntries(SHARES.map((symbol) => [symbol, []]));
 
-  const tickerItems = Object.fromEntries(
-    SHARES.map((symbol) => {
+  // Render two identical sets of stocks for a seamless infinite loop
+  for (let copy = 0; copy < 2; copy++) {
+    SHARES.forEach((symbol) => {
       const wrapper = document.createElement('div');
       wrapper.className = 'stock';
 
@@ -137,33 +138,35 @@ if (tickerContainer && marketStatusEl) {
       const icon = document.createElement('img');
       icon.height = 16;
       icon.width = 16;
-      icon.alt = 'simbol';
+      icon.alt = '';
 
       wrapper.append(label, icon);
       tickerContainer.appendChild(wrapper);
-      return [symbol, { label, icon }];
-    })
-  );
+      tickerItems[symbol].push({ label, icon });
+    });
+  }
+
   async function fetchMarketData() {
-      try {
-        const res = await fetch('/.netlify/functions/market-data');
-        if (!res.ok) return;
-        const { status, quotes } = await res.json();
-      
-        if (status) {
-          marketStatusEl.textContent = `US Markets: ${status.isOpen ? 'Open' : 'Closed'}`;
-        }
-      
-        quotes.forEach(({ symbol, data }) => {
-          if (!data || typeof data.dp !== 'number') return;
-          const { label, icon } = tickerItems[symbol];
+    try {
+      const res = await fetch('/.netlify/functions/market-data');
+      if (!res.ok) return;
+      const { status, quotes } = await res.json();
+
+      if (status) {
+        marketStatusEl.textContent = `US Markets: ${status.isOpen ? 'Open' : 'Closed'}`;
+      }
+
+      quotes.forEach(({ symbol, data }) => {
+        if (!data || typeof data.dp !== 'number') return;
+        tickerItems[symbol].forEach(({ label, icon }) => {
           label.textContent = `${symbol}: ${data.c}  ${data.dp.toFixed(2)}%`;
           icon.src = data.dp >= 0 ? './icons/trianglegreen.png' : './icons/trianglered.png';
         });
-      } catch (err) {
-        console.error('Market data fetch failed:', err);
-      }
+      });
+    } catch (err) {
+      console.error('Market data fetch failed:', err);
     }
+  }
   const lastPrice = { 'BINANCE:BTCUSDT': 0, 'BINANCE:ETHUSDT': 0 };
   const coinEls = {};
 
@@ -198,16 +201,12 @@ if (tickerContainer && marketStatusEl) {
       coinEls[symbol] = value;
     });
   }
-
   setTimeout(() => {
     fetchMarketData();
     setInterval(fetchMarketData, 120000);
 
     if (!cryptoLiveEl) return;
-    socket.addEventListener('open', () => {
-      socket.send(JSON.stringify({ type: 'subscribe', symbol: 'BINANCE:BTCUSDT' }));
-      socket.send(JSON.stringify({ type: 'subscribe', symbol: 'BINANCE:ETHUSDT' }));
-    });
+
     const socket = new WebSocket(
       'wss://data-stream.binance.vision/stream?streams=btcusdt@trade/ethusdt@trade'
     );
@@ -229,7 +228,9 @@ if (tickerContainer && marketStatusEl) {
       lastPrice[symbol] = price;
     });
 
-   
+    socket.addEventListener('error', (err) => {
+      console.error('Crypto WebSocket error:', err);
+    });
   }, 5500);
 }
 
