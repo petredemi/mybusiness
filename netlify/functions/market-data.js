@@ -1,12 +1,12 @@
-export async function handler() {
-  const token = process.env.FINNHUB_TOKEN;
+export default async function () {
+  const token = process.env.FINNHUB_API_KEY;
   const shares = ['AMZN', 'AAPL', 'GOOG', 'META', 'TSLA', 'NVDA', 'MSFT', 'AVGO', 'AMD', 'IBM'];
 
   if (!token) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: 'Missing FINNHUB_TOKEN environment variable' }),
-    };
+    return new Response(
+      JSON.stringify({ error: 'Missing FINNHUB_API_KEY environment variable' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
   }
 
   try {
@@ -18,25 +18,24 @@ export async function handler() {
     const quotes = await Promise.all(
       shares.map(async (symbol) => {
         const res = await fetch(
-          `https://finnhub.io/api/v1/quote?symbol=${symbol}&exchange=US&token=${token}`
+          `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${token}`
         );
         if (!res.ok) return { symbol, data: null };
         return { symbol, data: await res.json() };
       })
     );
 
-    return {
-      statusCode: 200,
+    return new Response(JSON.stringify({ status, quotes }), {
+      status: 200,
       headers: {
         'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=60',
       },
-      body: JSON.stringify({ status, quotes }),
-    };
+    });
   } catch (err) {
-    return {
-      statusCode: 502,
-      body: JSON.stringify({ error: 'Failed to fetch Finnhub data' }),
-    };
+    return new Response(
+      JSON.stringify({ error: 'Failed to fetch Finnhub data' }),
+      { status: 502, headers: { 'Content-Type': 'application/json' } }
+    );
   }
 }
